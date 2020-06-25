@@ -38,7 +38,7 @@ Corresponding SQL table will look like:
 ```sql
 CREATE TABLE REPOSITORY 
 (
-    _id INT PRIMARY KEY,
+    _ID INT PRIMARY KEY,
     LANGUAGE TEXT NOT NULL,
     STARGAZER TEXT NOT NULL
 )
