@@ -1,4 +1,4 @@
-Let's take `repository` index from [getting started](https://www.pilosa.com/docs/latest/getting-started/) Pilosa tutorial:
+ Let's take `repository` index from [getting started](https://www.pilosa.com/docs/latest/getting-started/) Pilosa tutorial:
 ```json
 {
   "indexes": [
@@ -33,7 +33,7 @@ Let's take `repository` index from [getting started](https://www.pilosa.com/docs
   ]
 }
 ```
-It has two rows `language` and `stargazer`, which we assume are text fields for this example.   
+It has two rows `language,` and `stargazer` which we assume are text fields for this example.   
 Corresponding SQL table will look like:
 ```sql
 CREATE TABLE REPOSITORY 
@@ -43,22 +43,27 @@ CREATE TABLE REPOSITORY
     STARGAZER TEXT NOT NULL
 )
 ```
-Note that `DESCRIBE` is not implemented yet, the table mirrors fields from the Pilosa index description.    
-Synthetic `_id` field is always included in the table, along with Pilosa index fields. The reasoning behind this is explained in Implementation details (TBD: ref).
+> Note that `DESCRIBE` is not implemented yet, we manually "create" the table which mirrors the fields from Pilosa index description. 
+   
+We always include synthetic `_id` field in the table, along with Pilosa index fields. The reasoning behind this is explained in Implementation details (TBD: ref).    
 
+The generic SQL query for counting objects is.   
 #### Count with filters
 ```sql
-select count(distinct _id) as volume
+select count(distinct _id) as count
 from pilosa.index
 where
 [field X]=[value]
 and/or
 [field Y]=[value]
 ```
-In this example `count(distinct _id)` has the same effect as `count(*)` and returns the number of Pilosa Rows satisfying the
-criteria. Rule of a thumb:    
+In this example, `count(distinct _id)` has the same effect as `count(*)` and returns the number of Pilosa Rows satisfying the
+criteria. 
+>Translation rule of a thumb:    
 SQL `AND` => Pilosa `Union`    
 SQL `OR` => Pilosa `Intersect`
+
+Now let us count the number of repositories `viewed by user 14 or user 19 both` and the number of repositories `viewed by user 14 and written in language 1`.
 
 E.g.:
 
@@ -67,6 +72,7 @@ E.g.:
 | `select count(*) from pilosa.repository where stargazer=14 or stargazer=19`      | `Count(Union(Row(stargazer=14),Row(stargazer=19)))` |
 | `select count(distinct _id) from pilosa.repository where stargazer=14 and language=1`      | `Count(Intersect(Row(stargazer=14),Row(language=1)))`      |
 
+Similarly:    
 #### 'In' clause
 ```sql
 select count(*) from pilosa.repository 
@@ -76,4 +82,4 @@ translates into:
 ```
 Count(Union(Row(stargazer=14),Row(stargazer=15),Row(stargazer=18),Row(stargazer=19)))
 ```
-Note: there is a limitation to the number of items in the `IN` clause, so it is safer to use multiple `OR` statements.
+>Note: there is a limitation to the number of items in the `IN` clause, so it is safer to use multiple `OR` statements.
