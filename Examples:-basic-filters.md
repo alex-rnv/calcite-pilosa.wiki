@@ -33,7 +33,7 @@
   ]
 }
 ```
-It has two rows `language,` and `stargazer` which we assume are text fields for this example.   
+It is our "facts" table, and it has two columns `language` and `stargazer`. We assume they are text fields for this example.   
 Corresponding SQL table will look like:
 ```sql
 CREATE TABLE REPOSITORY 
