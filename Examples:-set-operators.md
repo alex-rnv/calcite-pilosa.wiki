@@ -1,4 +1,4 @@
-Let's check another scenario with the repository Pilosa index, defined in the [previous example](https://github.com/alex-rnv/calcite-pilosa/wiki/Examples:-basic-filters).    
+Let's check another scenario with the `repository` index, defined in the [previous example](https://github.com/alex-rnv/calcite-pilosa/wiki/Examples:-basic-filters).    
 Our table looks like this:    
 ```sql
 CREATE TABLE REPOSITORY 
@@ -27,8 +27,11 @@ where
 [field X]=[value]
 )
 ```
-This is where the `_id` field becomes important, to generate expressive SQL for Calcite.  Set operations translate to 
-the `Intersect` and `Difference` over the same Row in PQL.
+This is where the `_id` field becomes important, to generate expressive SQL for Calcite.
+  
+> Set operations translation rule:    
+`Intersect` => `Intersect`    
+`Except` => `Difference`
 
 Now let's count the number of repositories starred by both users `1` and `2`.
 
