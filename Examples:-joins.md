@@ -31,7 +31,7 @@ Let's assume we have the data in the `languages` table in Postgres:
 Now Calcite Pilosa Adapter can combine different sources and view them as virtual "tables" in one database:
 ```sql
 select 
-count(distinct facts._id)
+count(distinct repo._id)
 from 
 pilosa.repository repo
 join
