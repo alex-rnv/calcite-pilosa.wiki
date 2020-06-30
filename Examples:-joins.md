@@ -26,7 +26,7 @@ Let's assume we have the data in the `languages` table in Postgres:
 <td> dynamic </td>
 </tr>
 </table>
-<sup>* - this is slightly contrived example, in real life both `execution strategy` and `type system` will be stored in separate tables</sup> 
+<sup>* - this is slightly contrived example, in real life both 'execution strategy' and 'type system' will be stored in separate tables</sup> 
 
 Now Calcite Pilosa Adapter can combine different sources and view them as virtual "tables" in one database:
 ```sql
